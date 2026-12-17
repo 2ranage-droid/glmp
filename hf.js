@@ -635,6 +635,8 @@
             'body:not(.gm) .gm-bg{display:none}',
             P + '.gm-overlay-host{position:relative !important;width:100% !important;height:100% !important;max-width:none !important;min-width:0 !important;overflow:visible !important}',
             P + '.wrap__content{position:absolute !important;z-index:1;left:0 !important;right:0 !important;top:0 !important;bottom:0 !important;transform:none !important;width:auto !important;height:100% !important;max-width:none !important;min-width:0 !important;flex:none !important;overflow:visible !important}',
+            P + '.gm-overlay-host{position:relative !important;width:100vw !important;height:100% !important;max-width:none !important;min-width:0 !important;overflow:visible !important}',
+            P + '.wrap__content{position:absolute !important;z-index:1;left:0 !important;right:auto !important;top:0 !important;bottom:0 !important;transform:none !important;width:100vw !important;height:100% !important;max-width:none !important;min-width:0 !important;flex:none !important;overflow:visible !important}',
             P + '.wrap__left{position:absolute;z-index:2147483647;left:0;top:0;bottom:0;height:100%;background:transparent !important;border:0 !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;padding:0 !important;overflow:hidden;width:' + u(17) + ' !important;min-width:0 !important;flex:0 0 auto !important;transition:width .3s,flex-basis .3s}',
             P + '.wrap__left.gm-small{width:' + u(8.4) + ' !important}',
             'body.gm .items-line{width:100% !important;max-width:none !important}',
@@ -642,6 +644,7 @@
             'body.gm .items-line__body>.scroll{width:100% !important;max-width:none !important}',
             'body.gm .items-line__title{margin-left:var(--gm-menu-width,8.4em) !important}',
             'body.gm .items-line__body .scroll__content{padding-left:calc(var(--gm-menu-width,8.4em) + 0.5mm) !important;padding-right:0 !important;margin-right:0 !important}',
+            'body.gm .items-line__body .scroll__content{padding-left:calc(var(--gm-menu-width,8.4em) + var(--gm-menu-gap,0px)) !important;padding-right:.1mm !important;margin-right:0 !important}',
             'body.gm .full-start__left{padding-left:calc(var(--gm-menu-width,8.4em) + 3em) !important}',
             'body.gm .full-start__background{left:0 !important}',
             '.gm-bg{position:absolute;z-index:0;left:0;top:0;width:100%;height:100%;pointer-events:none}',
@@ -663,6 +666,8 @@
             P + '.wrap__left .menu__ico svg,' + P + '.wrap__left .menu__ico img{width:' + u(1.5) + ';height:' + u(1.5) + '}',
             P + '.wrap__left .menu__text{opacity:1;color:var(--gm-ink,#fff) !important;background:transparent !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 1em 0 ' + u(.7) + ';text-transform:uppercase;transition:opacity .2s}',
             P + '.wrap__left .gm-on .menu__text{font-weight:700}',
+            P + '.wrap__left:not(.gm-small) .gm-on .menu__text{position:relative;isolation:isolate;text-shadow:0 0 .35em rgba(255,255,255,.55)}',
+            P + '.wrap__left:not(.gm-small) .gm-on .menu__text::before{content:"";position:absolute;z-index:-1;left:0;right:.4em;top:.08em;bottom:.08em;border:1px solid rgba(255,255,255,.2);border-radius:.55em;background:rgba(255,255,255,.06);-webkit-backdrop-filter:blur(12px) saturate(145%);backdrop-filter:blur(12px) saturate(145%);box-shadow:0 0 .65em rgba(255,255,255,.18),inset 0 0 .45em rgba(255,255,255,.07);pointer-events:none}',
             P + '.wrap__left.gm-small .menu__text{opacity:0 !important}',
             P + '.wrap__left.gm-small .gm-on .menu__ico{transform:translateX(' + u(1.85) + ');transition:transform .3s cubic-bezier(.33,1,.68,1)}',
             P + '.gm-toggle .menu__ico{font-size:' + u(1.4) + '}',
@@ -736,6 +741,7 @@
             if (!panel || !panel.parentElement) return;
             var unit = parseFloat(panel.style.getPropertyValue('--gm-u')) || 16;
             panel.parentElement.style.setProperty('--gm-menu-width', ((small ? 8.4 : 17) * unit) + 'px');
+            panel.parentElement.style.setProperty('--gm-menu-gap', small ? '0px' : '0.5mm');
         }
 
         function applySurface() {
